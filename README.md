@@ -1,4 +1,4 @@
-# DataPilot AI
+# DataPilot ai link      https://data-pilot-ai-final-ppza98fhgd2meqnfw76cjr.streamlit.app/
 
 Streamlit analytics platform: upload data, clean it, explore it, query it with SQL, ask an AI analyst, build
 dashboards and export reports. Multi-user (accounts, private projects), SQLite or MySQL, datasets up to
