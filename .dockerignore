@@ -1,0 +1,9 @@
+.git
+__pycache__
+*.pyc
+.env
+datapilot.db
+datapilot_storage
+backups
+backup_*
+.pytest_cache

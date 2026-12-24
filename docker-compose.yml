@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MARIADB_DATABASE: datapilot
+      MARIADB_USER: datapilot
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--max_allowed_packet=128M"]
+    volumes: ["dbdata:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATAPILOT_DB: mysql
+      MYSQL_HOST: db
+      MYSQL_USER: datapilot
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: datapilot
+      DATAPILOT_STORAGE: disk
+      DATAPILOT_CLAIM_LEGACY: "0"
+      DATAPILOT_IMPORT_DIR: /imports
+    ports: ["8501:8501"]
+    volumes:
+      - appdata:/data          # datapilot_storage/ lives here: back it up with the database
+      - ./imports:/imports:ro  # optional: drop big files here instead of uploading them in the browser
+volumes:
+  dbdata:
+  appdata:
