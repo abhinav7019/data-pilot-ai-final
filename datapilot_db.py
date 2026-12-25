@@ -76,7 +76,7 @@ def configure(**overrides):
         storage_backend=(os.environ.get("DATAPILOT_STORAGE") or "disk").strip().lower(),
         claim_legacy=(os.environ.get("DATAPILOT_CLAIM_LEGACY") or "1") != "0",
         # private single-administrator mode: once an account exists nobody can register another one
-        single_admin=(os.environ.get("DATAPILOT_SINGLE_ADMIN") or "1") != "0",
+        single_admin=(os.environ.get("DATAPILOT_SINGLE_ADMIN") or "0") != "0",
         session_minutes=int(os.environ.get("DATAPILOT_SESSION_MINUTES") or 480),     # absolute session length
         idle_minutes=int(os.environ.get("DATAPILOT_IDLE_MINUTES") or 60),            # sign out after this much inactivity
         max_attempts=5,
